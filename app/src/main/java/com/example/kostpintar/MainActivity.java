@@ -8,13 +8,15 @@ import android.widget.TextView;
 import android.widget.Toast;
 import java.util.List;
 
+// [OOP: Inheritance] -> MainActivity mewarisi sifat dari AppCompatActivity
 public class MainActivity extends AppCompatActivity {
 
     EditText edtId, edtNama, edtKamar, edtStatus;
     Button btnSimpan, btnLihat, btnUpdate, btnHapus;
     TextView txtHasil;
 
-    // Prinsip SOLID (Dependency Inversion)
+    // [SOLID: Dependency Inversion] & [OOP: Abstraction]
+    // Kita panggil Interface-nya, bukan file DB-nya langsung.
     private KostDataSource dataSource;
 
     @Override
@@ -22,7 +24,8 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Inisialisasi Repository
+        // [SOLID: Liskov Substitution] & [OOP: Polymorphism]
+        // Objek 'dataSource' yang tipenya Interface bisa diisi dengan 'KostRepository'
         dataSource = new KostRepository(this);
 
         // Sambungkan Komponen UI
@@ -38,6 +41,7 @@ public class MainActivity extends AppCompatActivity {
         txtHasil = findViewById(R.id.txtHasil);
 
         // 1. [C]REATE - Menambahkan Data Baru
+        // [SOLID: Single Responsibility] -> Tombol ini cuma punya satu tugas: Simpan data.
         btnSimpan.setOnClickListener(v -> {
             String nama = edtNama.getText().toString();
             String kamar = edtKamar.getText().toString();
@@ -53,6 +57,8 @@ public class MainActivity extends AppCompatActivity {
         });
 
         // 2. [R]EAD - Membaca dan menampilkan datanyah
+        // [SOLID: Open/Closed Principle]
+        // Kita bisa nambah tombol 'Lihat' atau 'Update' tanpa ngerusak kode 'Simpan' yang sudah jadi.
         btnLihat.setOnClickListener(v -> {
             List<Penghuni> data = dataSource.ambilSemuaData();
             StringBuilder sb = new StringBuilder();
